@@ -21,7 +21,7 @@ window.STORE_CONFIG = {
   vodafoneCash: "01018394795",
   vodafoneCashLink: "http://vf.eg/vfcash?id=mt&qrId=mRw8Gu",
 
-  googleMaps: "",
+  googleMaps: "https://maps.app.goo.gl/hVsVZvkUoBfLQQFAA",
 
   logoPath: "assets/elsaadany-logo.jpg"
 };
