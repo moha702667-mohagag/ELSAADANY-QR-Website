@@ -163,4 +163,63 @@
       }
     });
   }
+  // ==============================
+// PREMIUM IMAGE LIGHTBOX
+// ==============================
+
+const lightbox = document.createElement("div");
+lightbox.className = "image-lightbox";
+
+lightbox.innerHTML = `
+  <button class="lightbox-close" type="button" aria-label="إغلاق">
+    &times;
+  </button>
+  <img src="" alt="صورة مكبرة للمحل">
+`;
+
+document.body.appendChild(lightbox);
+
+const lightboxImage = lightbox.querySelector("img");
+const closeLightboxButton = lightbox.querySelector(".lightbox-close");
+
+function openLightbox(image) {
+  lightboxImage.src = image.src;
+  lightboxImage.alt = image.alt || "صورة المحل";
+
+  lightbox.classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+  lightbox.classList.remove("active");
+  document.body.style.overflow = "";
+
+  setTimeout(() => {
+    if (!lightbox.classList.contains("active")) {
+      lightboxImage.src = "";
+    }
+  }, 400);
+}
+
+// Open image
+document.querySelectorAll(".gallery-card img").forEach((image) => {
+  image.addEventListener("click", () => openLightbox(image));
+});
+
+// Close button
+closeLightboxButton.addEventListener("click", closeLightbox);
+
+// Click outside image
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) {
+    closeLightbox();
+  }
+});
+
+// ESC key
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && lightbox.classList.contains("active")) {
+    closeLightbox();
+  }
+});
 })();
