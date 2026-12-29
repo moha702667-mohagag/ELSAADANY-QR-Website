@@ -21,7 +21,7 @@ window.STORE_CONFIG = {
   vodafoneCash: "01018394795",
   vodafoneCashLink: "http://vf.eg/vfcash?id=mt&qrId=mRw8Gu",
 
-  googleMaps: "https://maps.app.goo.gl/hVsVZvkUoBfLQQFAA",
+  googleMaps: "https://www.google.com/maps/place/ELSAADANY+Store/@30.6958144,31.0966777,17z/data=!3m1!4b1!4m6!3m5!1s0x14f7c5005bf80619:0xf1a4e6474ee461ab!8m2!3d30.6958098!4d31.0992526!16s%2Fg%2F11z_88xlm4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
 
   logoPath: "assets/elsaadany-logo.jpg"
 };
