@@ -319,6 +319,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     camera.aspect = width / height;
     camera.fov = shortSide < 340 ? 36 : 35;
 
+<<<<<<< HEAD
     // Frame the phone against the stage's actual aspect ratio. The old fixed
     // camera distance made the phone feel disproportionately small inside the
     // very wide desktop stage, while compact portrait stages looked much fuller.
@@ -327,6 +328,11 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     const horizontalFit = 3.65 / (2 * Math.tan(verticalFov / 2) * camera.aspect * 0.78);
     camera.position.z = clamp(Math.max(verticalFit, horizontalFit), 9.7, 11.2);
     camera.position.x = 0.04;
+=======
+    // Keep the full device comfortably framed from compact phones to wide displays.
+    camera.position.z = clamp(9.65 + Math.max(0, 430 - height) * 0.004, 9.65, 10.45);
+    camera.position.x = width < 380 ? 0.04 : 0.08;
+>>>>>>> 48c6f50fd294d03d95186b63ecc85698fb93b0c2
     camera.position.y = 0.04;
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();

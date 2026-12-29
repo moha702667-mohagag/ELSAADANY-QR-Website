@@ -521,16 +521,24 @@ button, a, input, select, textarea {
 
 @media (min-width: 1440px) {
   .cinematic-intro .intro-stage .intro-3d-stage {
+<<<<<<< HEAD
     /* Keep the phone visually prominent on wide desktop screens. */
     width: min(60vw, 760px);
+=======
+    width: min(78vw, 940px);
+>>>>>>> 48c6f50fd294d03d95186b63ecc85698fb93b0c2
     height: min(68svh, 720px);
   }
 }
 
 @media (min-width: 701px) and (max-width: 1439px) {
   .cinematic-intro .intro-stage .intro-3d-stage {
+<<<<<<< HEAD
     /* The previous 82vw stage made the same 3D phone look undersized on laptops. */
     width: min(64vw, 700px);
+=======
+    width: min(82vw, 820px);
+>>>>>>> 48c6f50fd294d03d95186b63ecc85698fb93b0c2
     height: 62svh;
   }
 }
