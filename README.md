@@ -28,3 +28,19 @@ Drag the project folder into Netlify Drop, or connect the GitHub repository. Use
 ## Added in this update
 - Larger ELSAADANY and MOBILE STORE brand text in the header and footer.
 - Added TikTok and InstaPay contact cards. Set `tiktok` and `instapay` in `config.js` to activate them.
+
+
+## Updated cinematic 3D intro
+- The main intro is a real Three.js WebGL scene with separate 3D phone assemblies (front glass, titanium frame, rear cover/cameras, battery, motherboard and components).
+- The exploded view now holds long enough to clearly see each layer separated in depth.
+- A fully visible CSS 3D fallback phone is included if the browser cannot load WebGL/Three.js, instead of showing only the store name.
+- The intro plays on each page load so it can be reviewed repeatedly; press **SKIP INTRO** to enter the store.
+- For the full WebGL version, run through a local web server and allow the browser to load Three.js from jsDelivr (internet required).
+
+
+## Premium conversion enhancements
+
+- Added a responsive product-discovery section for smartphones, accessories, and smart gadgets.
+- Each category opens a WhatsApp inquiry with a prefilled Arabic message using the configured store number.
+- Added a persistent WhatsApp quick-contact action.
+- Product cards intentionally ask customers to confirm current availability and prices; no inventory or prices are fabricated.

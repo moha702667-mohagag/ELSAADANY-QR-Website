@@ -25,12 +25,46 @@
   >
 
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="intro.css">
+  <link rel="stylesheet" href="intro-3d.css">
+  <link rel="stylesheet" href="responsive.css">
 
   <script src="config.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="intro.js" defer></script>
+  <script type="module" src="intro-3d.js"></script>
 </head>
 
 <body>
+
+  <!-- Independent cinematic opening layer -->
+  <section class="cinematic-intro" id="cinematicIntro" aria-label="ELSAADANY cinematic introduction">
+    <div class="intro-grain"></div>
+    <div class="intro-orbit orbit-one"></div>
+    <div class="intro-orbit orbit-two"></div>
+    <div class="intro-topline"><span>ENGINEERED FOR YOU</span><span>EST. ELSAADANY</span></div>
+    <button class="intro-skip" id="skipIntro" type="button">SKIP INTRO <span>↗</span></button>
+    <div class="intro-stage">
+      <div class="intro-kicker">A NEW WAY TO EXPERIENCE TECHNOLOGY</div>
+      <div class="intro-3d-stage" id="intro3DStage" aria-label="Three dimensional smartphone animation"><canvas id="intro3DCanvas"></canvas><div class="intro-3d-fallback" aria-hidden="true">
+            <div class="fallback-phone">
+              <div class="fallback-part fallback-rear"><i class="fallback-lens lens-one"></i><i class="fallback-lens lens-two"></i><i class="fallback-lens lens-three"></i><span class="fallback-mark">E</span></div>
+              <div class="fallback-part fallback-board"><i class="trace trace-one"></i><i class="trace trace-two"></i><i class="trace trace-three"></i><b>CHIP</b><span class="board-node"></span></div>
+              <div class="fallback-part fallback-battery"><small>ENERGY CELL</small><strong>5000 mAh</strong><i></i></div>
+              <div class="fallback-part fallback-frame"><span class="frame-key"></span><span class="frame-port"></span></div>
+              <div class="fallback-part fallback-screen"><i></i><b>ELSAADANY</b><small>ENGINEERED FOR YOU</small></div>
+            </div>
+            <div class="fallback-floor"></div>
+          </div></div>
+      <div class="intro-brand">
+        <img src="assets/logo-icon.jpg" alt="" class="intro-logo">
+        <p class="intro-brand-overline">WELCOME TO</p>
+        <h1 id="introStoreName">ELSAADANY</h1>
+        <p class="intro-brand-tag">PREMIUM MOBILE STORE</p>
+      </div>
+      <div class="intro-bottomline"><span>DISCOVER WHAT'S NEXT</span><span class="intro-progress"><i></i></span><span>01 — 04</span></div>
+    </div>
+  </section>
 
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
@@ -215,6 +249,60 @@
 
     </section>
 
+
+    <!-- Product Discovery -->
+    <section class="discover-section" id="discover" aria-labelledby="discover-title">
+      <div class="discover-heading">
+        <div>
+          <p class="eyebrow">FIND YOUR NEXT FAVORITE</p>
+          <h2 id="discover-title">كل اللي يكمّل تجربتك</h2>
+        </div>
+        <p>بتدور على موبايل جديد أو إكسسوار؟ اختار القسم وخلّينا نساعدك تلاقي الأنسب ليك.</p>
+      </div>
+
+      <div class="discover-grid">
+        <article class="discover-card discover-phone">
+          <div class="discover-art" aria-hidden="true">
+            <span class="art-orbit"></span><span class="art-phone"><i></i><b></b></span>
+            <span class="art-label">01 / DEVICES</span>
+          </div>
+          <div class="discover-card-copy">
+            <span class="discover-tag">SMARTPHONES</span>
+            <h3>موبايلك الجاي هنا</h3>
+            <p>اسألنا عن الموديلات المتاحة وقارن الاختيارات قبل ما تقرر.</p>
+            <a class="discover-link" data-product-query="عايز أعرف الموبايلات المتاحة والأسعار" href="#">استفسر عن الموبايلات <span>↗</span></a>
+          </div>
+        </article>
+
+        <article class="discover-card discover-accessories">
+          <div class="discover-art" aria-hidden="true">
+            <span class="art-orbit"></span><span class="art-earbud earbud-one"></span><span class="art-earbud earbud-two"></span>
+            <span class="art-label">02 / ACCESSORIES</span>
+          </div>
+          <div class="discover-card-copy">
+            <span class="discover-tag">ACCESSORIES</span>
+            <h3>تفاصيل تفرق معاك</h3>
+            <p>دور على الشاحن، السماعة، الجراب، وكل الإضافات اللي تحتاجها.</p>
+            <a class="discover-link" data-product-query="عايز أعرف الإكسسوارات المتاحة والأسعار" href="#">اكتشف الإكسسوارات <span>↗</span></a>
+          </div>
+        </article>
+
+        <article class="discover-card discover-gadgets">
+          <div class="discover-art" aria-hidden="true">
+            <span class="art-orbit"></span><span class="art-watch"><i></i></span>
+            <span class="art-label">03 / SMART GADGETS</span>
+          </div>
+          <div class="discover-card-copy">
+            <span class="discover-tag">SMART GADGETS</span>
+            <h3>تكنولوجيا أقرب ليك</h3>
+            <p>استفسر عن الأجهزة الذكية والمنتجات التقنية المتوفرة عندنا.</p>
+            <a class="discover-link" data-product-query="عايز أعرف الأجهزة الذكية المتاحة والأسعار" href="#">اسأل عن الأجهزة <span>↗</span></a>
+          </div>
+        </article>
+      </div>
+      <p class="discover-note"><span>✦</span> التوافر والأسعار بتتأكد معانا مباشرة — ابعتلنا واستفسر عن اختيارك.</p>
+    </section>
+
     <!-- Store Photos -->
     <section class="store-gallery" aria-labelledby="gallery-title">
 
@@ -258,6 +346,22 @@
 
       </div>
 
+    </section>
+
+    <!-- Store Location / Interactive Map -->
+    <section class="location-section" id="location" aria-labelledby="location-title">
+      <div class="location-copy">
+        <p class="eyebrow">COME AND SAY HELLO</p>
+        <h2 id="location-title">محلنا على الخريطة</h2>
+        <p>زيارتك تنورنا — موقع ELSAADANY في انتظارك.</p>
+        <div class="location-meta"><span class="location-pin">⌖</span><span><b>ELSAADANY</b><small>Premium Mobile Store</small></span></div>
+        <a class="button button-gold location-directions" id="locationDirections" href="https://www.google.com/maps/place/ELSAADANY+Store/@30.6958144,31.0966777,17z/data=!3m1!4b1!4m6!3m5!1s0x14f7c5005bf80619:0xf1a4e6474ee461ab!8m2!3d30.6958098!4d31.0992526!16s%2Fg%2F11z_88xlm4?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">افتح الاتجاهات على Google Maps <span>↗</span></a>
+      </div>
+      <div class="location-map-shell">
+        <div class="map-topbar"><span><i></i> STORE LOCATION</span><span>GOOGLE MAPS</span></div>
+        <iframe id="storeMapFrame" title="موقع محل ELSAADANY على الخريطة" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3430.803306378256!2d31.0992526!3d30.6958098!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f7c5005bf80619%3A0xf1a4e6474ee461ab!2sELSAADANY%20Store!5e0!3m2!1sar!2seg!4v1798131740908!5m2!1sar!2seg"></iframe>
+        <div class="map-caption"><span class="map-caption-pin">⌖</span><span><b>ELSAADANY</b><small>Find your way to us</small></span><span class="map-caption-arrow">↗</span></div>
+      </div>
     </section>
 
     <!-- Contact Section -->
@@ -547,6 +651,12 @@
     </p>
 
   </footer>
+
+
+  <a class="floating-contact" id="floatingWhatsApp" href="#" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا عبر واتساب">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.7a8 8 0 0 1-11.8 7L4 20l1.3-4A8 8 0 1 1 20 11.7Z"/><path d="M9 8.5c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.5.8 1.2 1.4 2 1.8.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .4-.2 1.2-.7 1.6-.5.5-1.2.7-2 .5-1-.2-2.2-.8-3.5-1.9-1.1-1-1.8-2.2-2-3.1-.2-.9.1-1.7.5-2.3Z"/></svg>
+    <span>اسألنا</span>
+  </a>
 
   <!-- Toast Notifications -->
   <div

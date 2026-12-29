@@ -56,6 +56,25 @@
   setLink("whatsappLink", whatsappURL);
   setLink("bannerWhatsApp", whatsappURL);
 
+  // Product discovery links — never imply live stock or fixed prices.
+  document.querySelectorAll("[data-product-query]").forEach((link) => {
+    const message = link.getAttribute("data-product-query") || "عايز استفسر عن المنتجات";
+    if (whatsapp) {
+      link.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.classList.remove("is-unconfigured");
+    } else {
+      link.href = "#";
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        showToast("أضف رقم واتساب في ملف config.js أولًا.");
+      });
+    }
+  });
+  setLink("floatingWhatsApp", whatsappURL);
+
+
   // Phone
   setLink("heroCall", phone ? `tel:${phone}` : "");
   setLink("callLink", phone ? `tel:${phone}` : "");
