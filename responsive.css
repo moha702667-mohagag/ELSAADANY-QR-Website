@@ -1,0 +1,584 @@
+/* =========================================================
+   ELSAADANY — RESPONSIVE EXPERIENCE LAYER
+   Production pass: wide desktop / laptop / tablet / mobile
+   Loaded last to preserve existing visual identity and behavior.
+========================================================= */
+
+:root {
+  --site-gutter: clamp(16px, 4vw, 48px);
+  --section-space: clamp(52px, 7vw, 92px);
+  --tap-size: 44px;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+html {
+  width: 100%;
+  min-width: 320px;
+  scroll-padding-top: 24px;
+  overflow-x: clip;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  overflow-x: clip;
+}
+
+main, header, footer, section, article, aside, nav,
+.hero, .hero-copy, .hero-visual, .location-section,
+.location-copy, .location-map-shell, .contact-card,
+.discover-card, .gallery-card {
+  min-width: 0;
+}
+
+.wrap {
+  width: min(var(--container), calc(100% - (var(--site-gutter) * 2)));
+}
+
+img, video, canvas, iframe {
+  max-width: 100%;
+}
+
+button, a, input, select, textarea {
+  touch-action: manipulation;
+}
+
+.button,
+.contact-card,
+.discover-link,
+.floating-contact,
+.intro-skip,
+.lightbox-close {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Large desktop and high-density displays */
+@media (min-width: 1440px) {
+  :root { --container: 1240px; }
+  .hero { gap: clamp(58px, 6vw, 92px); }
+  .hero-visual { transform: scale(1.04); }
+  .location-section { gap: 56px; }
+}
+
+/* Laptop / compact desktop */
+@media (min-width: 901px) and (max-width: 1180px) {
+  :root { --container: 1080px; }
+  .hero { gap: 34px; min-height: 590px; }
+  .hero h1 { font-size: clamp(48px, 5.7vw, 66px); }
+  .hero-visual { transform: scale(.9); }
+  .location-section {
+    grid-template-columns: minmax(230px, .72fr) minmax(0, 1.28fr);
+    gap: 26px;
+    padding: 28px;
+  }
+  .location-map-shell { min-height: 390px; }
+}
+
+/* Tablet landscape / portrait */
+@media (max-width: 900px) {
+  :root { --site-gutter: 26px; }
+  .topbar { min-height: 84px; }
+  .hero {
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, .9fr);
+    gap: 18px;
+    padding-block: 58px 66px;
+  }
+  .hero h1 { font-size: clamp(42px, 6.5vw, 60px); }
+  .hero h1 > span { font-size: clamp(19px, 2.5vw, 25px); }
+  .hero-visual {
+    min-width: 0;
+    transform: scale(.84);
+    transform-origin: center;
+  }
+  .hero-actions { gap: 10px; }
+  .hero-actions .button { min-width: 0; }
+  .discover-heading { align-items: flex-start; }
+  .discover-grid { gap: 14px; }
+  .gallery-grid { gap: 16px; }
+  .gallery-card img { height: clamp(230px, 31vw, 310px); }
+  .section-heading { gap: 18px; }
+  .contact-grid { gap: 11px; }
+  .contact-card { gap: 13px; padding: 16px; }
+  .location-section { grid-template-columns: 1fr; }
+  .location-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 22px;
+  }
+  .location-copy .eyebrow,
+  .location-copy h2,
+  .location-copy > p:not(.eyebrow) { grid-column: 1; }
+  .location-meta { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+  .location-directions { grid-column: 1 / -1; justify-self: start; margin-top: 18px; }
+  .location-map-shell { min-height: 410px; }
+}
+
+/* Tablet portrait and large phones */
+@media (max-width: 700px) {
+  :root { --site-gutter: 22px; --section-space: 58px; }
+  .topbar { min-height: 76px; }
+  .brand-logo-icon { width: 39px; height: 39px; }
+  .top-pill { padding: 7px 11px; font-size: 8px; }
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding-block: 48px 44px;
+  }
+  .hero-copy { text-align: center; }
+  .hero-main-logo { margin-bottom: 18px; }
+  .hero .eyebrow { justify-content: center; }
+  .hero h1 { font-size: clamp(43px, 10vw, 62px); }
+  .hero h1 > span { font-size: clamp(19px, 4.5vw, 24px); }
+  .hero-tagline { font-size: clamp(15px, 3.7vw, 18px); }
+  .hero-supporting-text { max-width: 520px; margin-inline: auto; }
+  .hero-actions { justify-content: center; }
+  .hero-actions .button { flex: 1 1 calc(50% - 8px); }
+  .hero-actions .hero-location-button { flex-basis: 100%; }
+  .hero-visual {
+    width: 100%;
+    min-height: 350px;
+    margin: -2px auto -12px;
+    transform: scale(.82);
+    transform-origin: top center;
+  }
+  .store-gallery, .contact-section { padding-block: var(--section-space); }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-card { min-height: 220px; }
+  .gallery-card img { height: clamp(210px, 38vw, 280px); }
+  .discover-heading { display: block; }
+  .discover-heading > p { margin-top: 12px; }
+  .discover-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .discover-card:last-child { grid-column: 1 / -1; }
+  .discover-card:last-child .discover-art { height: 180px; }
+  .section-heading { align-items: flex-start; flex-direction: column; }
+  .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-card { min-height: 86px; padding: 13px; }
+  .card-copy b { font-size: 12px; }
+  .card-copy small { font-size: 10px; }
+  .bottom-banner { gap: 18px; padding: 26px; }
+  .location-copy {
+    display: flex;
+    align-items: flex-start;
+  }
+  .location-meta { margin: 18px 0 20px; }
+  .location-directions { width: 100%; }
+  .location-map-shell { min-height: 370px; }
+  .location-map-shell iframe { min-height: 320px; }
+  .footer { gap: 16px; }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  :root { --site-gutter: 17px; --section-space: 48px; }
+  .topbar { min-height: 70px; }
+  .brand-mini { gap: 9px; }
+  .brand-logo-icon { width: 36px; height: 36px; border-radius: 11px; }
+  .brand-mini > span { font-size: 12px; letter-spacing: 1px; }
+  .brand-mini small { font-size: 8px; letter-spacing: 1.6px; }
+  .top-pill { gap: 6px; padding: 6px 9px; font-size: 7px; letter-spacing: .7px; }
+  .hero { padding-block: 38px 32px; }
+  .hero-main-logo { width: 72px; height: 72px; margin-bottom: 16px; border-radius: 20px; }
+  .hero-main-logo img { width: 58px; height: 58px; }
+  .hero .eyebrow { font-size: 8px; letter-spacing: 1.5px; gap: 8px; }
+  .hero h1 { margin-top: 13px; font-size: clamp(38px, 11vw, 50px); letter-spacing: -1.8px; }
+  .hero h1 > span { margin-top: 8px; font-size: clamp(18px, 5vw, 21px); line-height: 1.5; }
+  .hero-tagline { margin-top: 14px; font-size: 15px; }
+  .hero-supporting-text { margin-top: 7px; font-size: 11px; line-height: 1.9; }
+  .hero-actions { gap: 8px; margin-top: 20px; }
+  .button { min-height: 46px; padding: 10px 12px; border-radius: 12px; font-size: 11px; }
+  .hero-actions .button { flex-basis: calc(50% - 5px); }
+  .hero-visual { min-height: 320px; margin-top: 4px; margin-bottom: -24px; transform: scale(.72); }
+  .float-chip { max-width: 150px; padding: 9px 10px; font-size: 7px; }
+  .chip-top { right: 0; }
+  .chip-bottom { left: 0; }
+  .gallery-heading { margin-bottom: 20px; }
+  .gallery-heading h2, .section-heading h2 { font-size: 25px; }
+  .gallery-heading p, .section-heading > p { font-size: 11px; }
+  .gallery-grid { grid-template-columns: 1fr; gap: 12px; }
+  .gallery-card { min-height: 0; border-radius: 18px; }
+  .gallery-card img { height: clamp(210px, 62vw, 270px); }
+  .gallery-card figcaption { right: 15px; bottom: 14px; font-size: 13px; }
+  .discover-section { padding: var(--section-space) 0; }
+  .discover-heading h2 { font-size: 1.7rem; }
+  .discover-heading > p { font-size: .86rem; line-height: 1.8; }
+  .discover-grid { grid-template-columns: 1fr; gap: 12px; }
+  .discover-card:last-child { grid-column: auto; }
+  .discover-art, .discover-card:last-child .discover-art { height: 170px; }
+  .discover-card-copy { padding: 18px; }
+  .discover-card h3 { font-size: 1.12rem; }
+  .discover-card p { font-size: .82rem; line-height: 1.75; }
+  .contact-grid { grid-template-columns: 1fr; gap: 9px; }
+  .contact-card { min-height: 76px; padding: 12px 13px; border-radius: 14px; }
+  .card-icon { width: 42px; height: 42px; flex-basis: 42px; }
+  .card-copy b { font-size: 12px; }
+  .card-copy small { font-size: 10px; }
+  .bottom-banner { padding: 23px 18px; margin-bottom: 42px; border-radius: 19px; }
+  .bottom-banner h2 { font-size: 19px; }
+  .bottom-banner > div > p:last-child { font-size: 10px; }
+  .bottom-banner .button { width: 100%; }
+  .location-section { margin-block: 42px; padding: 15px; border-radius: 20px; gap: 19px; }
+  .location-copy h2 { font-size: 1.55rem; }
+  .location-copy > p:not(.eyebrow) { font-size: .83rem; line-height: 1.8; }
+  .location-meta { padding: 12px; gap: 10px; }
+  .location-pin { width: 38px; height: 38px; flex-basis: 38px; }
+  .location-map-shell { min-height: 340px; border-radius: 15px; }
+  .location-map-shell iframe { min-height: 290px; }
+  .map-topbar { min-height: 41px; padding-inline: 11px; font-size: .52rem; }
+  .map-caption { right: 8px; bottom: 8px; left: 8px; min-height: 54px; padding: 8px 10px; }
+  .map-caption-pin { width: 34px; height: 34px; flex-basis: 34px; }
+  .map-caption b { font-size: .68rem; }
+  .map-caption small { font-size: .6rem; }
+  .footer { padding-block: 22px; }
+  .footer > span { font-size: 8px; }
+  .floating-contact { left: 12px; bottom: max(12px, env(safe-area-inset-bottom)); min-width: 46px; min-height: 46px; justify-content: center; }
+  .cash-dialog { width: min(100% - 24px, 430px); max-height: min(86svh, 720px); overflow-y: auto; }
+  .toast { left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); width: auto; text-align: center; }
+  .image-lightbox { padding: 12px; }
+  .image-lightbox img { max-height: 78svh; }
+  .lightbox-close { top: max(12px, env(safe-area-inset-top)); left: 12px; }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  :root { --site-gutter: 13px; }
+  .top-pill { font-size: 6.5px; padding-inline: 7px; }
+  .hero h1 { font-size: 36px; letter-spacing: -1.4px; }
+  .hero h1 > span { font-size: 17px; }
+  .hero-visual { transform: scale(.66); margin-bottom: -42px; }
+  .hero-actions .button { font-size: 10px; padding-inline: 9px; }
+  .contact-card { gap: 9px; padding-inline: 10px; }
+  .card-copy small { font-size: 9px; }
+  .location-map-shell { min-height: 315px; }
+  .location-map-shell iframe { min-height: 265px; }
+}
+
+/* Short landscape phones: keep the intro composed and skippable */
+@media (max-height: 520px) and (orientation: landscape) {
+  .cinematic-intro { overflow-y: auto; }
+  .intro-stage { min-height: 520px; height: auto; padding-block: 70px 58px; }
+  .intro-kicker { top: 8%; }
+  .intro-3d-stage { height: 48vh; min-height: 230px; }
+  .intro-brand { bottom: 4%; }
+  .intro-brand h1 { font-size: 30px; }
+  .intro-logo { width: 34px; height: 34px; margin-bottom: 4px; }
+  .intro-topline { top: 12px; }
+  .intro-bottomline { bottom: 12px; }
+  .intro-skip { top: 12px; }
+}
+
+/* Intro canvas sizing: avoid clipped 3D content on narrow devices */
+.intro-3d-stage {
+  width: min(72vw, 760px);
+  max-width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+#intro3DCanvas { width: 100%; height: 100%; }
+@media (max-width: 700px) {
+  .intro-stage { width: 100%; padding-inline: 14px; }
+  .intro-3d-stage { width: min(100%, 560px); height: 54svh; min-height: 285px; max-height: 480px; }
+  .fallback-phone { transform: scale(.76) rotateX(7deg) rotateY(-17deg); }
+  .intro-kicker { max-width: calc(100vw - 36px); text-align: center; letter-spacing: 2px; }
+  .intro-brand { max-width: calc(100vw - 28px); }
+  .intro-brand h1 { font-size: clamp(29px, 8vw, 42px); letter-spacing: 2px; }
+  .intro-brand-tag { font-size: 7px; letter-spacing: 2px; text-align: center; }
+}
+@media (max-width: 380px) {
+  .intro-3d-stage { height: 49svh; min-height: 260px; }
+  .fallback-phone { transform: scale(.66) rotateX(7deg) rotateY(-17deg); }
+  .intro-kicker { font-size: 6px; }
+  .intro-topline, .intro-bottomline { left: 13px; right: 13px; font-size: 6px; letter-spacing: 1px; }
+  .intro-skip { top: 45px; right: 13px; padding: 8px 11px; font-size: 8px; }
+  .intro-brand { bottom: 9%; }
+}
+@media (max-height: 650px) and (orientation: portrait) {
+  .intro-3d-stage { height: 46svh; min-height: 245px; }
+  .intro-brand { bottom: 6%; }
+}
+
+/* Fine pointer hover only; touch devices retain clean, stable states */
+@media (hover: none) {
+  .discover-card:hover { transform: none; }
+  .gallery-card:hover img { transform: none; }
+  .contact-card:hover { transform: none; }
+  .button:hover { transform: none; }
+}
+
+/* Consistent, accessible touch targets */
+@media (pointer: coarse) {
+  .button, .contact-card, .discover-link, .intro-skip,
+  .lightbox-close, .floating-contact {
+    min-height: var(--tap-size);
+  }
+}
+
+/* Safe-area support for notched phones */
+@supports (padding: max(0px)) {
+  .floating-contact {
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+  .image-lightbox {
+    padding:
+      max(14px, env(safe-area-inset-top))
+      max(14px, env(safe-area-inset-right))
+      max(14px, env(safe-area-inset-bottom))
+      max(14px, env(safe-area-inset-left));
+  }
+}
+
+/* Accessibility and overflow guard */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-visual, .discover-card, .gallery-card img { transition: none !important; }
+}
+
+@media (max-width: 700px) {
+  .fallback-phone { animation-name: fallback-float-mobile; }
+  @keyframes fallback-float-mobile {
+    0%, 100% { transform: scale(.76) translateY(0) rotateX(7deg) rotateY(-17deg); }
+    50% { transform: scale(.76) translateY(-10px) rotateX(3deg) rotateY(8deg); }
+  }
+}
+@media (max-width: 380px) {
+  .fallback-phone { animation-name: fallback-float-small; }
+  @keyframes fallback-float-small {
+    0%, 100% { transform: scale(.66) translateY(0) rotateX(7deg) rotateY(-17deg); }
+    50% { transform: scale(.66) translateY(-8px) rotateX(3deg) rotateY(8deg); }
+  }
+}
+@media (max-width: 600px) {
+  .exploded-phone { animation-name: phone-float-mobile; }
+  @keyframes phone-float-mobile {
+    0%, 100% { transform: scale(.82) translateY(0) rotateY(-8deg) rotateX(3deg); }
+    50% { transform: scale(.82) translateY(-9px) rotateY(8deg) rotateX(-2deg); }
+  }
+}
+
+/* ============================================================
+   MOBILE MAP CARD — CLEAN COMPACT LAYOUT
+   Keeps the original Google Maps embed and destination intact.
+============================================================ */
+@media (max-width: 600px) {
+  .location-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-block: 34px;
+    padding: 18px 14px 14px;
+    border-radius: 22px;
+    border-color: rgba(214, 180, 92, .18);
+    background:
+      radial-gradient(ellipse at 0% 0%, rgba(214,180,92,.09), transparent 48%),
+      linear-gradient(155deg, #191815 0%, #0d0d0c 78%);
+    box-shadow: 0 16px 42px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.035);
+  }
+
+  .location-copy {
+    padding: 0 2px;
+  }
+
+  .location-copy .eyebrow {
+    font-size: .6rem;
+    letter-spacing: .14em;
+  }
+
+  .location-copy h2 {
+    margin: 9px 0 7px;
+    font-size: clamp(1.35rem, 6vw, 1.65rem);
+    line-height: 1.35;
+  }
+
+  .location-copy > p:not(.eyebrow) {
+    max-width: 100%;
+    margin: 0;
+    font-size: .78rem;
+    line-height: 1.75;
+  }
+
+  .location-meta {
+    max-width: none;
+    margin: 13px 0 12px;
+    padding: 10px 11px;
+    gap: 10px;
+    border-radius: 13px;
+  }
+
+  .location-pin {
+    width: 35px;
+    height: 35px;
+    flex-basis: 35px;
+    border-radius: 10px;
+    font-size: 1.2rem;
+  }
+
+  .location-meta b { font-size: .76rem; }
+  .location-meta small { font-size: .65rem; }
+
+  .location-directions {
+    width: 100%;
+    min-height: 45px;
+    margin: 0;
+    padding-inline: 13px;
+    border-radius: 11px;
+    font-size: .76rem;
+    gap: 9px;
+  }
+
+  .location-map-shell {
+    display: flex;
+    flex: none;
+    min-height: 0;
+    height: auto;
+    border-radius: 17px;
+    border: 1px solid rgba(230,207,151,.2);
+    background: #11110f;
+    box-shadow: 0 12px 28px rgba(0,0,0,.3);
+  }
+
+  .map-topbar {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: .49rem;
+    letter-spacing: .1em;
+  }
+
+  .map-topbar i {
+    width: 6px;
+    height: 6px;
+  }
+
+  .location-map-shell iframe {
+    display: block;
+    flex: none;
+    width: 100%;
+    height: clamp(215px, 66vw, 270px);
+    min-height: 0;
+    filter: saturate(.9) contrast(1.02);
+  }
+
+  /* Move the store label below the map instead of covering map controls. */
+  .map-caption {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    min-height: 55px;
+    margin: 0;
+    padding: 9px 11px;
+    gap: 10px;
+    border: 0;
+    border-top: 1px solid rgba(214,180,92,.14);
+    border-radius: 0;
+    background: linear-gradient(90deg, rgba(29,27,22,.98), rgba(15,15,14,.98));
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .map-caption-pin {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+    border-radius: 10px;
+    font-size: 1.15rem;
+  }
+
+  .map-caption b {
+    font-size: .68rem;
+    letter-spacing: .09em;
+  }
+
+  .map-caption small {
+    margin-top: 2px;
+    font-size: .59rem;
+  }
+
+  .map-caption-arrow {
+    margin-inline-start: auto;
+    margin-right: 0;
+    font-size: .95rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .location-section { padding: 15px 11px 11px; gap: 15px; }
+  .location-map-shell iframe { height: 215px; }
+  .map-topbar { padding-inline: 9px; font-size: .45rem; }
+  .location-directions { font-size: .7rem; }
+}
+
+/* ================================================================
+   FINAL 3D INTRO RESPONSIVE OVERRIDES
+   Loaded after intro-3d.css; keeps the 3D stage rules authoritative.
+   ================================================================ */
+.cinematic-intro .intro-stage .intro-3d-stage {
+  width: min(76vw, 820px);
+  max-width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+@media (min-width: 1440px) {
+  .cinematic-intro .intro-stage .intro-3d-stage {
+    width: min(78vw, 940px);
+    height: min(68svh, 720px);
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1439px) {
+  .cinematic-intro .intro-stage .intro-3d-stage {
+    width: min(82vw, 820px);
+    height: 62svh;
+  }
+}
+
+@media (max-width: 700px) {
+  .cinematic-intro .intro-stage .intro-3d-stage {
+    width: min(100%, 560px);
+    height: clamp(285px, 52svh, 470px);
+    min-height: 285px;
+    max-height: 470px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .cinematic-intro .intro-stage .intro-3d-stage {
+    height: clamp(270px, 48svh, 390px);
+    min-height: 270px;
+    max-height: 390px;
+  }
+}
+
+@media (max-height: 650px) and (orientation: portrait) {
+  .cinematic-intro .intro-stage .intro-3d-stage {
+    height: clamp(260px, 48svh, 390px);
+    min-height: 260px;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .cinematic-intro .intro-stage .intro-3d-stage {
+    height: 330px;
+    min-height: 300px;
+  }
+}
+@media (max-width: 700px) {
+  .cinematic-intro .fallback-phone { --fallback-scale: .74; }
+}
+@media (max-width: 380px) {
+  .cinematic-intro .fallback-phone { --fallback-scale: .65; }
+}
+@media (min-width: 601px) and (max-width: 1023px) {
+  .cinematic-intro .fallback-phone { --fallback-scale: .82; }
+}
+@media (min-width: 1440px) {
+  .cinematic-intro .fallback-phone { --fallback-scale: 1.08; }
+}
+@media (max-height: 650px) and (min-width: 701px) {
+  .cinematic-intro .fallback-phone { --fallback-scale: .72; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .cinematic-intro .fallback-phone { --fallback-scale: .68; }
+}
